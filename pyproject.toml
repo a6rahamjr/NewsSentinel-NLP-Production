@@ -1,0 +1,18 @@
+[project]
+name = "newssentinel-nlp"
+version = "1.0.0"
+description = "Production-ready multilingual news intelligence pipeline for classification, entity extraction, summaries, and API inference."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]

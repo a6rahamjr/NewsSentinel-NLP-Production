@@ -1,0 +1,36 @@
+project:
+  name: "NewsSentinel NLP"
+  version: "1.0.0"
+  seed: 42
+
+paths:
+  dataset_path: "data/processed/news_corpus.csv"
+  model_dir: "models/artifacts"
+  report_dir: "reports"
+
+dataset:
+  languages: ["en", "de"]
+  labels: ["politics", "economy", "sports", "technology", "health"]
+  samples_per_class: 120
+  test_size: 0.2
+  validation_size: 0.1
+
+model:
+  confidence_threshold: 0.42
+  baseline_max_features: 12000
+  word_max_features: 24000
+  char_max_features: 16000
+  word_ngram_range: [1, 2]
+  char_ngram_range: [3, 5]
+  logistic_c: 4.0
+  max_iter: 1000
+
+training:
+  enable_tuning: true
+  tuning_cv: 3
+  bootstrap_samples_per_class: 40
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_text_length: 12000
